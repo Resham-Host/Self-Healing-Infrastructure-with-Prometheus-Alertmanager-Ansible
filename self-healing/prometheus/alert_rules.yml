@@ -1,0 +1,20 @@
+groups:
+  - name: selfheal.rules
+    rules:
+      - alert: NginxDown
+        expr: probe_success{job="blackbox"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "NGINX is unreachable"
+          description: "Blackbox probe failed for NGINX for > 1 minute."
+
+      - alert: HighHostCPU
+        expr: 100 - (avg by(instance)(irate(node_cpu_seconds_total{mode="idle"}[5m])) * 100) > 90
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host CPU > 90% for 5m"
+          description: "Investigate high CPU usage."

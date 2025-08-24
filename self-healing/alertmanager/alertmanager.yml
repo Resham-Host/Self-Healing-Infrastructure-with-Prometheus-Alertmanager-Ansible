@@ -1,0 +1,12 @@
+route:
+  group_by: ["alertname", "instance"]
+  group_wait: 10s
+  group_interval: 30s
+  repeat_interval: 1h
+  receiver: selfheal
+
+receivers:
+  - name: selfheal
+    webhook_configs:
+      - url: "http://webhook-runner:9000/alert"
+        send_resolved: true

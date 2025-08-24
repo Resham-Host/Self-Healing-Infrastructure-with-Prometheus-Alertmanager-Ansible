@@ -1,0 +1,14 @@
+- name: Restart NGINX container using Docker CLI
+  hosts: local
+  gather_facts: false
+  vars:
+    container_name: nginx
+  tasks:
+    - name: Restart NGINX container
+      ansible.builtin.shell: docker restart "{{ container_name }}"
+      register: restart_result
+      changed_when: "'Restarted' in restart_result.stdout or restart_result.rc == 0"
+
+    - name: Show docker restart output
+      ansible.builtin.debug:
+        var: restart_result.stdout
